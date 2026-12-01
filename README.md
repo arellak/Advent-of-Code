@@ -1,67 +1,85 @@
 # :christmas_tree: Advent-of-Code
 
-<p align="center"><img height="250" width="auto" src="https://i.imgur.com/1zABhbB.png" /></p>
-<p align="center"><b>My solutions for the Advent of Code in NodeJS</b></p>
-<hr>
+My Advent of Code solutions, using the setup from
+[NullDev/Advent-of-Code](https://github.com/NullDev/Advent-of-Code).
 
-## :information_source: About Advent of Code
+The setup was updated from upstream `master` at commit
+`aa99a52bde1a16fc2c5f0eb9a7497687c25bd7aa`. Existing year folders are preserved.
 
-Each day consists of two puzzles. <br>
-I added a README.md file to each Day, which contains the instructions exactly as they were displayed on https://adventofcode.com/
+## Setup
 
-<hr>
+Install Node.js 22 or newer and Bun 1.3.0 or newer, then run:
 
-## :bulb: How to use this repository
+```sh
+bun install --frozen-lockfile
+bun run generate-config
+```
 
-### :wrench: Initial Setup
+Put your Advent of Code `session` cookie in `config/config.custom.js`.
+This file is ignored by Git. If you already have `config.json`,
+`generate-config` copies its values into the new config file and leaves
+the original intact. Running it again preserves an existing custom config.
 
-0. Open up your favourite terminal (and navigate somewhere you want to download the repository to). <br><br>
-1. Make sure you have NodeJS installed. Test by entering <br>
-$ `node -v` <br>
-If this returns a version number, NodeJS is installed. **If not**, get NodeJS <a href="https://nodejs.org/en/download/package-manager/">here</a>. <br><br>
-2. Clone the repository and navigate to it.<br>
-$ `git clone https://github.com/NullDev/Advent-of-Code.git && cd Advent-of-Code` <br><br>
-3. Check out the template branch in your fork from my remote. (IF YOU SEE THIS: YOU ARE ON THE **CORRECT** BRANCH)<br>
-$ `git checkout -b template origin/template` <br><br>
-4. Push your newly created branch and make sure to set it as your default branch on GitHub (`REPO/settings/branches`). <br><br>
-5. Install all dependencies by typing <br>
-$ `npm install`<br><br>
-6. Remove all years that weren't made by you (if all: `rm -r "./20*"`) and maybe alter the README<br><br>
-7. Copy `config.template.json` and paste it as `config.json`<br><br>
-8. Go to https://adventofcode.com/ and login with your account. Then copy the value from the `session` cookie and paste it into the `config.json` file (See [here](https://www.cookieyes.com/blog/how-to-check-cookies-on-your-website-manually/) if you don't know how).<br><br>
-9. (OPTIONAL) If you wish to use the GitHub Action for the "Prepare Day automatically at 0:10 workflow" you need to go to your repository settings -> secrets -> actions and add `SESSION_COOKIE` with your session string. <br><br>
+You can also install dependencies with `npm ci` and use `npm run` for the
+same commands. The start and preparation commands use Bun; tests use Node.
 
-### :sunny: Starting a new day
+## Prepare a day
 
-- To automatically setup and prepare the current day, simply type `npm run prepare-today`
-  - If you finished part one and want to get the readme updated, simple run the command again.
-- Optionally, to prepare a previous day, type `node prepare_day.js YEAR-DAY`- Example: `node prepare_day.js 2020-12`
+```sh
+bun run prepare-today
+bun scripts/prepare_day.js 2026-1
+```
 
-Both of those commands will create a folder for the day/year, fetch the task from the website & convert it to a README.md, fetch the input and create template files for the solution.
+Run these commands from the repository root. Preparation downloads the
+puzzle description and input and creates `YEAR/Day_XX/part_1.js` and
+`part_2.js`. Existing solution files are preserved. Run the command again
+after solving part one to refresh the description with part two.
 
-### :rocket: Running benchmarks 
+The original `node prepare_day.js YEAR-DAY` command still works.
 
-Each script can be run stand-alone / separatly but I've also created a `start_all.js` script to launch all days in order, and display the solutions along with an approximated benchmark (the benchmark uses [`performance.now()`](https://nodejs.org/api/perf_hooks.html#perf_hooks_performance_now) to measure the execution time and **does not include the actual reading of the file** except when the file is read line-by-line).
+## Run solutions
 
-- Run all years: `npm run start:all`
-- Run a specific year: `npm run start:YEAR`- Example: `npm run start:2020`
-- Run a specific year and day: `npm run start:YEAR DAY`- Example: `npm run start:2020 3`
-- Run todays parts: `npm run start:today`
-- Run a specific day & part: `node YEAR/DAY/part_[1 OR 2].js`- Example: `node 2020/01/part_2.js`
+```sh
+bun run start:all
+bun run start:2025
+bun run start:2025 1
+bun run start 2026 1
+bun run start:today
+node 2025/Day_01/part_1.js
+```
 
-<hr>
+`node start_all.js YEAR DAY` also works. Each solution prints its answer
+on the first line and its execution time in milliseconds on the second.
+The runner uses those lines to display the benchmark.
 
-## :scroll: License
+The root package stays CommonJS so existing `require(...)` solutions keep
+working with Node and Bun. The new `scripts/`, `config/`, and `utils/`
+directories use upstream's ES module format. Generated solutions remain
+CommonJS to match the existing year folders.
 
-- All Puzzles & Inputs (`Day_XX/README.md`'s and `Day_XX/input.txt`'s) Copyright (c) Eric Wastl ([@ericwastl](https://twitter.com/ericwastl))
-- All Puzzle Solutions[^1] (`Day_XX/part_1.js`'s and `Day_XX/part_2.js`'s) Copyright (c) \<your name\> ([\<your link\>](https://github.com))
+## Check the setup
 
-[^1]: Unless otherwise noted in the Code
+```sh
+npm test
+bun run lint
+```
 
-<hr>
+The tests use temporary puzzle fixtures and mocked HTTP responses. They
+do not use your session cookie or run or modify your solution folders.
+Lint excludes year folders and your custom config.
 
-## :rocket: Benchmarks Preview
+## Automatic preparation
 
-<p align="center"><img height="auto" width="100%" src="https://i.imgur.com/Z5ci7OS.png" /></p>
+The GitHub workflow can run manually or at 05:01 UTC on December 1–12,
+matching the current upstream schedule. Add `SESSION_COOKIE` under the
+repository's Actions secrets to enable authenticated downloads. Scheduled
+workflows run from the repository's default branch; use `template` as the
+default branch if you want to run the schedule from this branch.
 
-<hr>
+The workflow commits generated files and pushes back to the branch it ran
+on. It requests `contents: write` permission.
+
+## License
+
+The setup is distributed under the upstream MIT license; see [LICENSE](LICENSE).
+Puzzle descriptions and inputs are copyright Eric Wastl.
