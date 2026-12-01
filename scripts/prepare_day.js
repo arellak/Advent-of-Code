@@ -137,7 +137,7 @@ const path = require("node:path");
 const { performance } = require("node:perf_hooks");
 
 // ========================= //
-// = Copyright (c) NullDev = //
+// = Copyright (c) arellak = //
 // ========================= //
 
 const INPUT = String(fs.readFileSync(path.join(__dirname, "input.txt"))).trim().split("\\n");
