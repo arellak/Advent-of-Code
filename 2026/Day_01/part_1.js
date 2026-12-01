@@ -17,9 +17,8 @@ INPUT.forEach(num => {
     const currentVal = mostCommon.get(num) ?? 0;
     mostCommon.set(num, currentVal + 1);
 });
-
-const resultList = new Map([...mostCommon.entries()].sort((a, b) => b[1] - a[1])).keys();
-const result = resultList.next().value * resultList.next().value * resultList.next().value;
+const resultList = [...mostCommon.entries()].sort((a, b) => b[1] - a[1]).map(n => n[0]).slice(0, 3);
+const result = resultList.reduce((prod, n) => prod * n, 1);
 
 const pEnd = performance.now();
 

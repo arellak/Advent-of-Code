@@ -11,16 +11,14 @@ const { performance } = require("node:perf_hooks");
 const INPUT = String(fs.readFileSync(path.join(__dirname, "input.txt"))).trim().split("\n").map(n => Number(n));
 
 const pStart = performance.now();
-
 const mostCommon = new Map();
 
 INPUT.forEach(num => {
     const currentVal = mostCommon.get(num) ?? 0;
     mostCommon.set(num, currentVal + 1);
 });
-
-const resultList = new Map([...mostCommon.entries()].sort((a, b) => a[1] - b[1])).keys();
-const result = resultList.next().value * resultList.next().value * resultList.next().value;
+const resultList = [...mostCommon.entries()].sort((a, b) => a[1] - b[1]).map(n => n[0]).slice(0, 3);
+const result = resultList.reduce((prod, n) => prod * n, 1);
 
 const pEnd = performance.now();
 
