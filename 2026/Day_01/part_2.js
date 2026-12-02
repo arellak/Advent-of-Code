@@ -22,5 +22,5 @@ const result = resultList.reduce((prod, n) => prod * n, 1);
 
 const pEnd = performance.now();
 
-console.log("<DESCRIPTION>: " + result);
+console.log("Least common IDs: " + result);
 console.log(pEnd - pStart);
