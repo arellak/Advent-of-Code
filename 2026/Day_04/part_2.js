@@ -1,0 +1,43 @@
+// @ts-nocheck
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { performance } = require("node:perf_hooks");
+
+// ========================= //
+// = Copyright (c) arellak = //
+// ========================= //
+
+const INPUT = String(fs.readFileSync(path.join(__dirname, "input.txt"))).trim().replaceAll("\n", "").split("");
+
+const pStart = performance.now();
+
+let usedInstructions = 0;
+for(let i = 1; i <= INPUT.length; i++){
+    const buffer = [];
+    let isValid = true;
+
+    for(let j = 0; j < INPUT.length; j++){
+        const comparableIndex = j % i;
+        const ch = INPUT[j];
+        if(ch === "?") continue;
+
+        if(!buffer[comparableIndex]) buffer[comparableIndex] = ch;
+        const current = buffer[comparableIndex];
+        
+        isValid = current && ch === current;
+
+        if(!isValid) break;
+    }
+
+    if(isValid){
+        usedInstructions += i;
+        break;
+    }
+}
+
+const pEnd = performance.now();
+
+console.log("Minimum needed instructions without new lines: " + usedInstructions);
+console.log(pEnd - pStart);
