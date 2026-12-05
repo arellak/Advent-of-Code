@@ -9,7 +9,7 @@ const { performance } = require("node:perf_hooks");
 // = Copyright (c) arellak = //
 // ========================= //
 
-const INPUT = String(fs.readFileSync(path.join(__dirname, "input.txt"))).trim().split("\n")[0].split(" ").map(l => l.replaceAll("[", "").replaceAll("]", ""));
+const INPUT = String(fs.readFileSync(path.join(__dirname, "input.txt"))).trim().split(" ").map(l => l.replaceAll("[", "").replaceAll("]", ""));
 const pStart = performance.now();
 
 const results = new Map([[0, ""]]);
